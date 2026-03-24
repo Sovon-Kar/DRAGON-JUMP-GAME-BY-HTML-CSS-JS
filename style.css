@@ -1,0 +1,62 @@
+body {
+    text-align: center;
+    font-family: Arial;
+    background-color: #111;
+    color: white;
+}
+
+.game {
+    width: 900px;
+    height: 300px;
+    border: 2px solid white;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    background: #222;
+}
+
+/* Dragon */
+#dragon {
+    width: 60px;
+    height: 60px;
+    position: absolute;
+    bottom: 0;
+    left: 50px;
+
+    background-image: url("dragon.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* Obstacle */
+#obstacle {
+    width: 80px;
+    height: 80px;
+    position: absolute;
+    bottom: 0;
+    left: 900px;
+
+    background-image: url("obstacle.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom;
+
+    animation: moveObstacle 5s linear infinite; /* FIXED speed */
+}
+
+@keyframes moveObstacle {
+    0% { left: 900px; }
+    100% { left: -50px; }
+}
+
+/* Jump */
+.jump {
+    animation: jump 1.5s ease; /* FIXED duration */
+}
+
+@keyframes jump {
+    0% { bottom: 0; }
+    40% { bottom: 200px; }   /* higher */
+    60% { bottom: 200px; }   /* stay in air longer */
+    100% { bottom: 0; }
+}
